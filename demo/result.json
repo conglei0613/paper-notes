@@ -1,0 +1,122 @@
+{
+  "case_id": "product-arena-06-6d8cf72b",
+  "status": "success",
+  "skill": {
+    "name": "paper-notes",
+    "version": "1.0.0",
+    "built_on": {
+      "skill": "pdf-paper-parser",
+      "path": ".",
+      "schema_version": "1.0",
+      "reading_order_model": "column-band-v1"
+    }
+  },
+  "input": {
+    "pdf": null,
+    "parsed_json": "C:\\Users\\Lenovo\\Desktop\\算法\\文献总结与结构化笔记skill\\work\\00_parse\\s41467-025-56812-y.parsed.json",
+    "document": {
+      "title": "High throughput analysis of rare nanoparticles with deep-enhanced sensitivity via unsupervised denoising",
+      "doi": "10.1038/s41467-025-56812-y",
+      "n_pages": 14,
+      "pages_parsed": 14,
+      "sha256": "7c015bcef95f86cd78232d9146cba529c3976ec6a2095af10b9e7055d79422d1"
+    },
+    "parse_status": "success"
+  },
+  "outputs": {
+    "outline": "01_outline/outline.json",
+    "outline_md": "01_outline/outline.md",
+    "notes_md": "03_render/notes.md",
+    "card_md": "03_render/card.md",
+    "notes_html": "03_render/notes.html",
+    "notes_json": "03_render/notes.json",
+    "anchors_csv": "03_render/anchors.csv",
+    "verification": "04_verify/verify.json",
+    "findings": "04_verify/findings.csv"
+  },
+  "counts": {
+    "sections_total": 25,
+    "sections_with_notes": 20,
+    "pseudo_headings_rejected": 3,
+    "notes_total": 63,
+    "card_fields_required": 6,
+    "card_fields_missing": [],
+    "anchors_total": 102,
+    "findings_error": 0,
+    "findings_warn": 0,
+    "section_coverage_ratio": 0.8,
+    "number_grounding": 1.0,
+    "quote_grounding": 1.0
+  },
+  "evidence": {
+    "anchor_format": "p<page>b<block>（页从 0 起），与 parsed.json blocks[].id 一致",
+    "skeleton_source": "parsed.json sections[] + flow headings (位置与层级均来自解析器)",
+    "rejected_headings": [
+      {
+        "id": "sec-7",
+        "title": "Background + 3×S.D. (Free antibody)",
+        "level": 4,
+        "page": 8,
+        "reason": "文字形如图内标签/句子碎片（pattern ^(background|noise|signal|count|time)\\b.*[()×]）"
+      },
+      {
+        "id": "sec-8",
+        "title": "Background + 3×S.D. (PBS)",
+        "level": 4,
+        "page": 8,
+        "reason": "文字形如图内标签/句子碎片（pattern ^(background|noise|signal|count|time)\\b.*[()×]）"
+      },
+      {
+        "id": "sec-9",
+        "title": "integrate new data modalities, such as Raman spectroscopy52",
+        "level": 3,
+        "page": 8,
+        "reason": "以小写字母开头：是句子的续写，不是标题"
+      }
+    ],
+    "figures": [
+      "fig1_section_map.png",
+      "fig2_anchor_coverage.png",
+      "fig4_note_mix.png",
+      "page1_original.png",
+      "page1_sections.png",
+      "page3_original.png",
+      "page3_sections.png"
+    ],
+    "document_sha256": "7c015bcef95f86cd78232d9146cba529c3976ec6a2095af10b9e7055d79422d1"
+  },
+  "uncertainty": {
+    "parser_uncertainties": [
+      {
+        "scope": "block",
+        "page": 1,
+        "block_id": "p1b20",
+        "issue": "出现可疑字符 ['pð']，疑似 PDF 的 ToUnicode 映射把数学括号/符号替换成了拉丁字母",
+        "action": "按原样保留，未做替换猜测；该处符号语义需对照页面图像确认"
+      },
+      {
+        "scope": "block",
+        "page": 2,
+        "block_id": "p2b24",
+        "issue": "出现可疑字符 ['pð', 'pð', 'ðn', 'pð']，疑似 PDF 的 ToUnicode 映射把数学括号/符号替换成了拉丁字母",
+        "action": "按原样保留，未做替换猜测；该处符号语义需对照页面图像确认"
+      },
+      {
+        "scope": "block",
+        "page": 2,
+        "block_id": "p2b29",
+        "issue": "出现可疑字符 ['ðn', 'ðs']，疑似 PDF 的 ToUnicode 映射把数学括号/符号替换成了拉丁字母",
+        "action": "按原样保留，未做替换猜测；该处符号语义需对照页面图像确认"
+      }
+    ],
+    "human_review_queue": [],
+    "fields_human_verify": [],
+    "not_reported_fields": []
+  },
+  "limits": [
+    "不做版面解析：章节树、图表与页序全部来自 pdf-paper-parser",
+    "笔记正文由调用方模型撰写；本 Skill 只保证每条笔记可回查、数字可对账",
+    "图内文字默认不进入笔记；如需，请看 parsed.json figures[].inner_text",
+    "参考文献只做编号存在性校验，不做条目解析"
+  ]
+}

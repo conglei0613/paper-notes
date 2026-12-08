@@ -1,0 +1,6 @@
+{
+  "case_id": "demo-001",
+  "task": "读所给论文，产出与章节对齐的结构化笔记与论文卡片，并给出锚点核验记录。",
+  "pdf": "paper.pdf",
+  "scope": "full paper"
+}

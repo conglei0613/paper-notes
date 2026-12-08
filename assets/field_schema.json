@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "note": "论文卡片字段字典。required=true 的字段缺失即 error；verify=auto 表示可由脚本判定是否被锚点支撑，verify=human 表示必须人工确认。",
+  "fields": {
+    "research_question": {
+      "required": true, "verify": "auto", "order": 1,
+      "hint": "作者要回答的具体问题（不是领域背景）。锚到提出问题的段落。"
+    },
+    "data": {
+      "required": true, "verify": "auto", "order": 2,
+      "hint": "用什么材料/样本/数据集，规模与来源。锚到数据描述的段落或表格。"
+    },
+    "methods": {
+      "required": true, "verify": "auto", "order": 3,
+      "hint": "核心方法与其关键参数（仪器、模型、统计口径）。锚到方法段落。"
+    },
+    "conditions": {
+      "required": false, "verify": "auto", "order": 4,
+      "hint": "实验条件与适用范围（样品、环境、浓度、版式等）。"
+    },
+    "key_findings": {
+      "required": true, "verify": "auto", "order": 5,
+      "hint": "主要发现，带数字与判据（如 p < 0.05）。一条发现一条笔记更好，锚到结果段。"
+    },
+    "limitations": {
+      "required": true, "verify": "auto", "order": 6,
+      "hint": "作者承认或材料本身暴露的局限。不要写通用套话。"
+    },
+    "preconditions": {
+      "required": true, "verify": "auto", "order": 7,
+      "hint": "让上面结论成立的前提条件（须有 only/when/if/assume/depend 等条件性原文支撑）。这是本题『留得住』的核心字段。"
+    },
+    "novelty": {
+      "required": false, "verify": "auto", "order": 8,
+      "hint": "相对已有工作的新增点；只在原文明确对比时填写。"
+    },
+    "metrics": {
+      "required": false, "verify": "auto", "order": 9,
+      "hint": "评价指标与报告值（含单位）。"
+    },
+    "baselines": {
+      "required": false, "verify": "auto", "order": 10,
+      "hint": "对比基线/对照条件。"
+    },
+    "caveats": {
+      "required": false, "verify": "auto", "order": 11,
+      "hint": "材料本身的问题（符号丢失、页缺失、扫描件等），须转述解析器的 uncertainties。"
+    }
+  },
+  "knowledge_types": ["concept", "variable", "metric", "method", "claim", "abbreviation"],
+  "anchor_format": "p<page>b<block>，页从 0 起；与 parsed.json blocks[].id、evidence.md 一致"
+}
