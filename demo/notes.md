@@ -134,7 +134,7 @@
 
 ## Competing interests
 
-*competing_interests · p14 · 421 字符*
+*author_information · p14 · 421 字符*
 
 - **结果**：利益冲突：作者已就相关技术提交专利申请，申请人为东京大学与伯明翰大学。 [p13·b189]
 

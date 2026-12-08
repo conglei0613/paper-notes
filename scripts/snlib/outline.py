@@ -210,6 +210,12 @@ def _is_runin_heading(b: Dict, nxt: Optional[Dict]) -> bool:
     t = (b.get("text") or "").strip()
     if not t or not b.get("bold"):
         return False
+    # figure panel labels ("a", "c", "e") are bold and standalone: a title has
+    # to be more than a couple of characters and more than one word
+    if len(t) < 8 or len(t.split()) < 2:
+        return False
+    if not re.match(r"^[A-Z0-9\u4e00-\u9fff]", t):
+        return False
     if len(t) > RUNIN_MAX_CHARS or len(t.split()) > RUNIN_MAX_WORDS:
         return False
     if t.endswith((".", "。", ",")):

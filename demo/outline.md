@@ -23,7 +23,7 @@
 - **Code availability** · `sec-22` · code_availability · p12 · 126 字符 · 1 块
 - **References** · `sec-23` · references · p12-13 · 10216 字符 · 3 块
 - **Acknowledgements** · `sec-24` · acknowledgements · p13-14 · 1013 字符 · 4 块
-- **Competing interests** · `sec-25` · competing_interests · p14 · 421 字符 · 1 块
+- **Competing interests** · `sec-25` · author_information · p14 · 421 字符 · 1 块
 - **Additional information** · `sec-26` · additional_info · p14 · 1693 字符 · 7 块
 
 ## 被剔除的伪标题

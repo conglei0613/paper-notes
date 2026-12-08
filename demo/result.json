@@ -13,7 +13,7 @@
   },
   "input": {
     "pdf": null,
-    "parsed_json": "C:\\Users\\Lenovo\\Desktop\\算法\\文献总结与结构化笔记skill\\work\\00_parse\\s41467-025-56812-y.parsed.json",
+    "parsed_json": "C:\\Users\\Lenovo\\Desktop\\算法\\skills\\文献总结与结构化笔记skill\\work\\00_parse\\s41467-025-56812-y.parsed.json",
     "document": {
       "title": "High throughput analysis of rare nanoparticles with deep-enhanced sensitivity via unsupervised denoising",
       "doi": "10.1038/s41467-025-56812-y",
@@ -50,7 +50,7 @@
   },
   "evidence": {
     "anchor_format": "p<page>b<block>（页从 0 起），与 parsed.json blocks[].id 一致",
-    "skeleton_source": "parsed.json sections[] + flow headings (位置与层级均来自解析器)",
+    "skeleton_source": "parsed.json sections[] + flow headings（位置与层级来自解析器）；无小节的长章节再用粗体行内标题细分",
     "rejected_headings": [
       {
         "id": "sec-7",
